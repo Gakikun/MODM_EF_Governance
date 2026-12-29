@@ -105,3 +105,10 @@ modm-ef-governance/
     ├── run_modm_ef_pipeline.py            # 核心清洗引擎（输出 SQLite、回读 CSV、JSON 载荷）
     └── build_workbench_html.py            # 前端工作台编译器（100% 解耦，只读 JSON 渲染）
 ```
+
+
+
+## 开源声明与版权
+
+本项目由 **软通动力信息技术（集团）股份有限公司（iSoftStone）** 开源并主导维护。  
+Copyright © 2026 iSoftStone. All rights reserved.
