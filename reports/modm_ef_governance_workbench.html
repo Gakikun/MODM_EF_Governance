@@ -55,19 +55,23 @@
     pointer-events: none;
   }
   .hero-top {
-    display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;
+    display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: nowrap; gap: 24px;
     max-width: 1480px; margin: 0 auto;
   }
-  .hero-title h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.3px; display: flex; align-items: center; gap: 10px; }
+  .hero-title { flex: 1 1 auto; min-width: 0; }
+  .hero-title h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.3px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
   .hero-badge {
     font-size: 11px; padding: 3px 9px; border-radius: 999px;
     background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.45); color: #bae6fd; font-weight: 600;
   }
   .hero-sub { font-size: 13px; color: #cbd5e1; margin-top: 6px; }
-  .hero-meta { text-align: right; font-size: 12px; color: #94a3b8; }
+  .hero-meta {
+    flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 5px;
+    text-align: right; font-size: 11.5px; color: #94a3b8; max-width: 460px;
+  }
   .hero-meta .pill-real {
     display: inline-block; background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.5);
-    color: #6ee7b7; padding: 3px 10px; border-radius: 999px; font-weight: 600; margin-bottom: 4px;
+    color: #6ee7b7; padding: 3px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap;
   }
 
   /* KPI Strip */
@@ -226,6 +230,33 @@
   tbody tr:hover { background: #f8fbff; }
 
   /* Tab 2: Laser Mapping X-Ray */
+  .fm-toggle-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    background: var(--purple-soft); color: var(--purple); border: 1.5px solid #c4b5fd;
+    cursor: pointer; transition: all .15s; white-space: nowrap;
+  }
+  .fm-toggle-btn:hover, .fm-toggle-btn.open {
+    background: var(--purple); color: #fff; border-color: var(--purple);
+    box-shadow: 0 3px 10px rgba(124,58,237,0.22);
+  }
+  .mp-drawer {
+    display: none; background: #faf5ff; border: 1.5px solid #ddd6fe; border-radius: 12px;
+    padding: 14px 16px; margin-bottom: 16px; animation: fadeIn .18s ease;
+  }
+  .mp-drawer.open { display: block; }
+  .mp-drawer-hd {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed #c4b5fd;
+  }
+  .mp-ds-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .mp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mp-card {
+    background: #fff; border: 1px solid #e9d5ff; border-radius: 9px; padding: 9px 11px;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .mp-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mp-card-name { font-size: 12.5px; font-weight: 700; color: var(--ink); }
   .laser-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
   .laser-tab {
     border: 1px solid var(--line); background: var(--surface-2); padding: 8px 13px;
@@ -427,8 +458,10 @@
   .toggle-btn.attack { background: #ef4444; color: #fff; box-shadow: 0 0 18px rgba(239,68,68,0.55); }
 
   @media (max-width: 1180px) {
+    .hero-top { flex-wrap: wrap; gap: 12px; }
+    .hero-meta { align-items: flex-start; text-align: left; max-width: none; }
     .kpi-strip { grid-template-columns: repeat(2, 1fr); }
-    .topo-layout, .arb-grid, .rt-grid { grid-template-columns: 1fr; }
+    .topo-layout, .arb-grid, .rt-grid, .mp-grid { grid-template-columns: 1fr; }
     .step-ribbon { grid-template-columns: repeat(5, 1fr); }
     .ae-strip { grid-template-columns: repeat(3, 1fr); }
   }
@@ -530,11 +563,12 @@
     <div class="card">
       <div class="card-hd">
         <div>
-          <h2>字段级映射对照视图（原始单元格 → MODM 标准字段 / SUPP 扩展槽）</h2>
+          <h2>字段级映射对照视图（原始单元格 → MODM 域.子模型.实体.数据元 / SUPP 扩展槽）</h2>
           <div class="desc">每套真实库精选 <strong>10 条代表性字段映射</strong>做清晰可视化示范；底层已按「通用元规则层 + 全量源列绑定层（+ <code class="mono">AUTO_SUPP</code> 兜底）」双文件外置并全量写入 <code class="mono">ix_map</code></div>
         </div>
-        <span id="fmSpecBadge" class="badge b-purple mono">双层声明式规则</span>
+        <button type="button" id="fmSpecBadge" class="fm-toggle-btn mono">📘 双层声明式规则（点击查阅）</button>
       </div>
+      <div id="principlesDrawer" class="mp-drawer"></div>
       <div class="laser-tabs" id="laserTabs"></div>
       <div class="laser-stage" id="laserStage"></div>
     </div>
@@ -725,7 +759,7 @@ function classBadge(c) {
 }
 
 // 1. Header & KPIs
-document.getElementById('genTime').textContent = `${PAYLOAD.spec_version} · Built ${PAYLOAD.generated_at}`;
+document.getElementById('genTime').innerHTML = `${esc(PAYLOAD.spec_version)}<br><span style="color:#64748b;">Built ${esc(PAYLOAD.generated_at)}</span>`;
 const k = PAYLOAD.kpi;
 document.getElementById('kpiStrip').innerHTML = [
   { l: '纯真实治理总记录', v: fmt(k.total_real_records_governed), s: `非临床 E: ${fmt(k.nonclinical_e_records)} · 临床 F: ${fmt(k.clinical_f_records)}` },
@@ -996,13 +1030,93 @@ const LASER_TYPE_CN = {
   'F-R06 GUARD': '禁升格AE · F-R06'
 };
 
+// MODM v0.10 Sub-model -> Domain prefix mapping (Domain.Submodel.Entity.Element)
+const SUBMODEL_TO_DOMAIN = {
+  ST: 'A', PH: 'A', SP: 'A', DG: 'A', ET: 'A', DQ: 'A', IX: 'A', MD: 'A', TM: 'A', ID: 'A', OR: 'A', OS: 'A',
+  GN: 'B', IM: 'B',
+  NC: 'E', HP: 'E', NO: 'E', NT: 'E', NK: 'E', NP: 'E', NS: 'E', NR: 'E',
+  CT: 'F', CL: 'F', CX: 'F', LB: 'F', AE: 'F', EF: 'F', CR: 'F', BA: 'F', CP: 'F', PV: 'F', RM: 'F', RW: 'F', CS: 'F',
+  SD: 'G', EV: 'G', WK: 'G',
+  DC: 'H'
+};
+const SUBMODEL_RE = /(^|[^A-Z0-9._])(ST|PH|SP|DG|ET|DQ|IX|MD|TM|ID|OR|OS|GN|IM|NC|HP|NO|NT|NK|NP|NS|NR|CT|CL|CX|LB|AE|EF|CR|BA|CP|PV|RM|RW|CS|SD|EV|WK|DC)\.(?=[A-Z])/g;
+
+function prefixDomainPath(rawStr) {
+  if (!rawStr) return '';
+  // Normalize middle-dot domain prefixes like "B·GN.TAX" -> "B.GN.TAX"
+  let s = String(rawStr).replace(/\b([A-H])\s*·\s*([A-Z]{2})\./g, '$1.$2.');
+  // Prefix any bare Submodel.Entity[.Element] token that does not already carry a Domain prefix
+  s = s.replace(SUBMODEL_RE, (match, lead, sub) => {
+    const dom = SUBMODEL_TO_DOMAIN[sub];
+    return dom ? `${lead}${dom}.${sub}.` : match;
+  });
+  return s;
+}
+
+let principlesDrawerOpen = false;
+
+function renderPrinciplesDrawer() {
+  const btn = document.getElementById('fmSpecBadge');
+  const drawer = document.getElementById('principlesDrawer');
+  if (!btn || !drawer) return;
+  const mpSpec = PAYLOAD.mapping_principles_spec || {};
+  const fmSpec = PAYLOAD.field_mappings_spec || {};
+  const mpList = mpSpec.principles || [];
+  const mpCnt = mpSpec.total_principles || mpList.length || 16;
+  const fmCnt = fmSpec.total_rules || 0;
+
+  btn.classList.toggle('open', principlesDrawerOpen);
+  btn.textContent = `📘 双层规则：${mpCnt} 条通用元规则 + ${fmCnt} 条全量源列 (${principlesDrawerOpen ? '收起 ▲' : '展开查阅 ▼'})`;
+  drawer.classList.toggle('open', principlesDrawerOpen);
+  if (!principlesDrawerOpen) return;
+
+  const perDs = fmSpec.per_dataset_counts || {};
+  const dsChips = dsOrder.map(d => {
+    const c = perDs[d.id];
+    return c !== undefined ? `<span class="badge b-blue mono">${esc(d.id.split('_')[0])}: ${c} 列</span>` : '';
+  }).join('');
+
+  drawer.innerHTML = `
+    <div class="mp-drawer-hd">
+      <div>
+        <strong style="font-size:13.5px; color:var(--purple);">双层声明式映射契约（跨 AI / 跨数据集通用元规则 + 全量源列绑定）</strong>
+        <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">
+          元规则层：<code class="mono">${esc(mpSpec.file || 'config/mapping_principles.yaml')}</code>（${mpCnt} 条）｜
+          源列绑定层：<code class="mono">${esc(fmSpec.file || 'config/field_mappings.yaml')}</code>（${fmCnt} 条 + <code class="mono">${esc(fmSpec.unmapped_policy || 'AUTO_SUPP')}</code>）
+        </div>
+      </div>
+      <button type="button" class="pg-btn" onclick="window._togglePrinciples()">✕ 收起</button>
+    </div>
+    <div class="mp-ds-bar">
+      <span style="font-size:11.5px; font-weight:700; color:var(--ink-2); align-self:center;">各库已绑定全量源列：</span>
+      ${dsChips}
+      <span class="badge b-teal mono">合计 ${fmCnt} 列 · 其余自动入 SUPP</span>
+    </div>
+    <div class="mp-grid">
+      ${mpList.map(p => `
+        <div class="mp-card">
+          <div class="mp-card-top">
+            <span class="badge b-purple mono">${esc(p.id)}</span>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+              <span class="badge b-blue mono" title="IX.TRACE 操作">${esc(p.ix_trace_op)}</span>
+              <span class="badge ${p.loss_kind==='EXACT'?'b-green':'b-amber'} mono">${esc(p.loss_kind)}</span>
+              <span class="badge b-slate mono">适用域: ${esc((p.applies_to || []).join('/'))}</span>
+            </div>
+          </div>
+          <div class="mp-card-name">${esc(p.name)}</div>
+        </div>`).join('')}
+    </div>
+  `;
+}
+
+window._togglePrinciples = () => {
+  principlesDrawerOpen = !principlesDrawerOpen;
+  renderPrinciplesDrawer();
+};
+document.getElementById('fmSpecBadge').addEventListener('click', window._togglePrinciples);
+
 function renderLaserStage() {
-  const fmBadge = document.getElementById('fmSpecBadge');
-  if (fmBadge && PAYLOAD.field_mappings_spec) {
-    const mpCnt = (PAYLOAD.mapping_principles_spec && PAYLOAD.mapping_principles_spec.total_principles) || 16;
-    const fmCnt = PAYLOAD.field_mappings_spec.total_rules || 0;
-    fmBadge.textContent = `双层规则：${mpCnt} 条通用元规则 + ${fmCnt} 条全量源列 (AUTO_SUPP)`;
-  }
+  renderPrinciplesDrawer();
   const ex = PAYLOAD.laser_examples[activeLaserIdx];
   const stage = document.getElementById('laserStage');
 
@@ -1018,11 +1132,12 @@ function renderLaserStage() {
     <div class="laser-grid-head">
       <div class="laser-col-title">① 原始文件单元格切片（只读原件）</div>
       <div class="laser-col-title" style="text-align:center;">映射转换动作</div>
-      <div class="laser-col-title">② MODM 白皮书目标实体数据元 / SUPP 扩展槽</div>
+      <div class="laser-col-title">② MODM 白皮书目标实体数据元（域.子模型.实体.数据元）/ SUPP 扩展槽</div>
     </div>
     <div class="laser-rows">
       ${ex.mappings.map((m, i) => {
         const lbl = LASER_TYPE_CN[m.type] || m.type;
+        const dstFull = prefixDomainPath(m.dst_col);
         return `
         <div class="laser-row" onmouseenter="window._hlRay(${i},true)" onmouseleave="window._hlRay(${i},false)">
           <div class="laser-node">
@@ -1038,7 +1153,7 @@ function renderLaserStage() {
             <span class="laser-pill" style="border:1.5px solid ${m.color};" title="原始规则类型: ${esc(m.type)}">${esc(lbl)}</span>
           </div>
           <div class="laser-node" style="border-left:4px solid ${m.color};">
-            <div class="k mono" style="color:#a7f3d0;">${esc(m.dst_col)}</div>
+            <div class="k mono" style="color:#a7f3d0;">${esc(dstFull)}</div>
             <div class="v mono">${esc(m.dst_val)}</div>
           </div>
         </div>`;
@@ -1084,7 +1199,7 @@ function renderBrowser() {
   const startIdx = (brPage - 1) * brPageSize;
   const pageRows = list.slice(startIdx, startIdx + brPageSize);
 
-  document.getElementById('brCount').textContent = `匹配 ${total} 条典型抽样记录（点击任意行展开全字段溯源）`;
+  document.getElementById('brCount').textContent = `匹配 ${total} 条典型抽样记录（点击任意行展开核心字段溯源）`;
 
   const tbody = document.getElementById('brTableBody');
   if (!pageRows.length) {
@@ -1096,7 +1211,7 @@ function renderBrowser() {
       let html = `
         <tr style="cursor:pointer; ${isExp?'background:#eff6ff;':''}" onclick="window._toggleBr(${globalIdx})">
           <td class="mono" style="font-weight:700;">${esc(r.dataset_id.split('_')[0])}</td>
-          <td><span class="badge ${r.domain==='E'?'b-teal':'b-purple'} mono">${esc(r.entity)}</span></td>
+          <td><span class="badge ${r.domain==='E'?'b-teal':'b-purple'} mono">${esc(prefixDomainPath(r.entity))}</span></td>
           <td>
             <div class="mono" style="font-size:11.5px; font-weight:700; color:var(--blue);">${esc(r.composite_path)}</div>
             <div class="mono" style="font-size:11px; color:var(--muted);">DG.LOC: ${esc(r.dg_loc)}</div>
@@ -1115,7 +1230,7 @@ function renderBrowser() {
                 <div class="trace-item">
                   <div><span class="badge b-blue mono">${esc(t.mode)}</span></div>
                   <div class="mono" style="margin-top:5px; color:var(--muted);">源 ${esc(t.src)} = <strong style="color:var(--ink);">${esc(t.raw)}</strong></div>
-                  <div class="mono" style="margin-top:3px; color:var(--green);">→ ${esc(t.dst)} = <strong>${esc(t.val)}</strong></div>
+                  <div class="mono" style="margin-top:3px; color:var(--green);">→ ${esc(prefixDomainPath(t.dst))} = <strong>${esc(t.val)}</strong></div>
                 </div>`).join('')}
             </div>
             ${(r.supp && r.supp.length) ? `<div style="margin-top:10px; font-size:12px;"><strong>📦 无损挂接扩展槽 (MD.EXT / SUPP)：</strong> ${r.supp.map(s => `<span class="badge b-purple mono">${esc(s.ns)}.${esc(s.key)}=${esc(s.val)}</span>`).join(' ')}</div>` : ''}
@@ -1166,7 +1281,7 @@ const TOPO_DETAILS = {
     entities: ['PH.SUBJECT (去标识主体 · v0.10 增 USUBJID 保前导零)', 'PH.DEMO (v0.10 新增研究人口学快照)'],
     parents: ['ST.STUDY', 'B · GN.TAX (物种存根)'],
     children: ['NC.SUBJECT', 'CT.ENROLL', 'CL.VISIT', 'HP.SPECIMEN (0..1)', 'LB.LAB (R)', 'AE.EVENT'],
-    sources: ['全部 6 套真实库（27,255 去标识个体）'],
+    sources: [`全部 6 套真实库（${fmt(k.total_unique_subjects)} 去标识个体）`],
     rules: ['MP-01 严禁落库个人直接 PII', 'F-R03 多次筛选共用同一主体 ID']
   },
   'DG.FILE / DG.LOC': {
@@ -1494,7 +1609,7 @@ function renderArbitration() {
           <span class="badge ${stCls}">${esc(d.status)}</span>
         </div>
         <div class="mono" style="font-size:11px; font-weight:800; color:var(--ink); word-break:break-all;">${esc(d.conflict_key)}</div>
-        <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">${esc(d.entity_target)} · ${esc(d.rule_id)}</div>
+        <div style="font-size:11.5px; color:var(--muted); margin-top:4px;">${esc(prefixDomainPath(d.entity_target))} · ${esc(d.rule_id)}</div>
       </div>`;
   }).join('');
 
@@ -1518,7 +1633,7 @@ function renderArbitration() {
         <label for="arbReviewerInput" style="font-weight:700; color:var(--ink); white-space:nowrap;">签字专家：</label>
         <input id="arbReviewerInput" type="text" class="arb-input mono" style="flex:1; min-width:160px;" value="${esc(cur.reviewer_id || 'Dr.Wang_GLP_Pathologist')}" placeholder="输入复核专家 ID 或姓名...">
       </div>
-      <span class="mono" style="color:var(--muted); font-size:11px;">实体: <strong>${esc(cur.entity_target)}</strong> · 规则: <strong>${esc(cur.rule_id)}</strong></span>
+      <span class="mono" style="color:var(--muted); font-size:11px;">实体: <strong>${esc(prefixDomainPath(cur.entity_target))}</strong> · 规则: <strong>${esc(cur.rule_id)}</strong></span>
     </div>
 
     <div class="court-box">
@@ -1592,12 +1707,14 @@ window._decideArb = choice => {
   let actionTag = '';
   if (choice === 'PENDING') {
     cur.status = 'PENDING';
+    cur.audit_action_code = 'PENDING_ARBITRATION';
     cur.decision_choice = null;
     cur.final_value = null;
     cur.decided_at = null;
     actionTag = 'REVERT_PENDING';
   } else if (choice === 'REJECT_BOTH') {
     cur.status = 'VOIDED';
+    cur.audit_action_code = 'ARBITRATE_VOID';
     cur.decision_choice = 'REJECT_BOTH';
     cur.final_value = 'REJECT_BOTH (EXCLUDE_FROM_TRAINING)';
     cur.decided_at = ts;
@@ -1605,6 +1722,7 @@ window._decideArb = choice => {
   } else {
     const ev = choice === 'A' ? cur.evidence_a : cur.evidence_b;
     cur.status = 'RESOLVED';
+    cur.audit_action_code = 'ARBITRATE_ACCEPT';
     cur.decision_choice = choice;
     cur.final_value = `ADOPT_${choice}: ${ev.value.slice(0, 56)}`;
     cur.decided_at = ts;
