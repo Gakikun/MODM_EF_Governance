@@ -457,8 +457,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 <header class="hero">
   <div class="hero-top">
     <div class="hero-title">
-      <h1>MODM E+F 双域数据整治与透明质检工作台 <span class="hero-badge">对齐白皮书 v0.8</span></h1>
-      <div class="hero-sub">非临床评价（E 域 · 3 套实测源）× 临床研究与安全性（F 域 · 3 套实测源）｜ A–E 五类争议分流 · 17 条红线安检 · 一源三用 · 导出回读零失真</div>
+      <h1>MODM E+F 双域数据整治与透明质检工作台 <span class="hero-badge">对齐白皮书 v0.10</span></h1>
+      <div class="hero-sub">非临床评价（E 域 · 3 套实测源）× 临床研究与安全性（F 域 · 3 套实测源）｜ 双层声明式映射 · A–E 争议分流 · v0.10 红线与 PARTIAL 门禁 · 导出回读零失真</div>
     </div>
     <div class="hero-meta">
       <div class="pill-real">● 100% 纯真实/官方公开库实跑（沙盒独立隔离，0 掺水）</div>
@@ -486,7 +486,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="card-hd">
         <div>
           <h2>动态治理流桑基图（点击任意数据集聚焦数据流光束）</h2>
-          <div class="desc">原始只读仓（L1） → 白皮书 10 步治理管道与 17 条红线安检门 → MODM E/F 标准中间层（L2） → 一源三用出口（L3）</div>
+          <div class="desc">原始只读仓（L1） → 白皮书 v0.10 10 步治理管道与红线安检门 → MODM E/F 标准中间层（L2） → 一源三用出口（L3）</div>
         </div>
         <span class="badge b-green">全量留痕 · 严禁静默删数</span>
       </div>
@@ -503,11 +503,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="step-ribbon">
         <div class="step-pill"><div class="sn">01 程序</div><div class="st">文件解析</div><div class="sr">自动编码/SHA256</div></div>
         <div class="step-pill llm"><div class="sn">02 LLM*</div><div class="st">对象识别</div><div class="sr">仅提候选不拍板</div></div>
-        <div class="step-pill llm"><div class="sn">03 LLM*</div><div class="st">语义映射</div><div class="sr">IX.MAP 规则候选</div></div>
-        <div class="step-pill"><div class="sn">04 程序</div><div class="st">值域标准</div><div class="sr">界限符/单位双轨</div></div>
+        <div class="step-pill llm"><div class="sn">03 LLM*</div><div class="st">语义映射</div><div class="sr">IX.MAP / IX.TRACE</div></div>
+        <div class="step-pill"><div class="sn">04 程序</div><div class="st">值域标准</div><div class="sr">双尺度界限/单位</div></div>
         <div class="step-pill llm"><div class="sn">05 LLM*</div><div class="st">身份消歧</div><div class="sr">OS.CONFLICT 提示</div></div>
         <div class="step-pill"><div class="sn">06 程序</div><div class="st">实体关联</div><div class="sr">A域父表→E/F子表</div></div>
-        <div class="step-pill"><div class="sn">07 程序</div><div class="st">质量检查</div><div class="sr">17条红线/A-E分流</div></div>
+        <div class="step-pill"><div class="sn">07 程序</div><div class="st">质量检查</div><div class="sr">v0.10红线/PARTIAL</div></div>
         <div class="step-pill human"><div class="sn">08 专家</div><div class="st">人工复核</div><div class="sr">arbitrations.yaml</div></div>
         <div class="step-pill"><div class="sn">09 程序</div><div class="st">版本冻结</div><div class="sr">DG.SNAP 不可覆写</div></div>
         <div class="step-pill"><div class="sn">10 出口</div><div class="st">一源三用</div><div class="sr">科研/AI/CTD回读</div></div>
@@ -517,7 +517,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="card">
       <div class="card-hd">
         <div>
-          <h2>17 条白皮书红线 × A–E 争议实测核查明细（纯真实 6 套数据）</h2>
+          <h2>白皮书 v0.10 红线 × A–E 争议实测核查明细（纯真实 6 套数据）</h2>
           <div class="desc">展示每一条在真实数据上触发的治理规则、影响行数、争议分类及对下游 AI 训练门禁的物理约束</div>
         </div>
         <div class="filter-row" style="margin:0;">
@@ -549,9 +549,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="card-hd">
         <div>
           <h2>字段级映射对照视图（原始单元格 → MODM 标准字段 / SUPP 扩展槽）</h2>
-          <div class="desc">每套真实库精选 <strong>10 条代表性字段映射</strong>（涵盖身份锚点、实验条件、原文/标准双轨、红线守卫与 SUPP 扩展槽），映射规则已独立外置声明式文件</div>
+          <div class="desc">每套真实库精选 <strong>10 条代表性字段映射</strong>做清晰可视化示范；底层已按「通用元规则层 + 全量源列绑定层（+ <code class="mono">AUTO_SUPP</code> 兜底）」双文件外置并全量写入 <code class="mono">ix_map</code></div>
         </div>
-        <span id="fmSpecBadge" class="badge b-purple mono">config/field_mappings.yaml</span>
+        <span id="fmSpecBadge" class="badge b-purple mono">双层声明式规则</span>
       </div>
       <div class="laser-tabs" id="laserTabs"></div>
       <div class="laser-stage" id="laserStage"></div>
@@ -561,7 +561,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="card-hd">
         <div>
           <h2>典型记录核心字段溯源浏览器（点击任意行展开核心映射轨迹与原文件行号）</h2>
-          <div class="desc">从全量 210,570 条实测记录中精选抽样 98 条<strong>单行明细记录</strong>（区别于 Tab 1 的规则级汇总）；展开聚焦呈现触发治理/转换的核心字段轨迹（<code class="mono">MAP_TRACE</code>）与 <code class="mono">SUPP</code> 扩展槽，而非平铺原表全部 40–112 列</div>
+          <div class="desc">从全量 210,570 条实测记录中精选抽样<strong>单行明细记录</strong>（区别于 Tab 1 的规则级汇总）；展开聚焦呈现触发治理/转换的核心字段轨迹（<code class="mono">IX.TRACE / MAP_TRACE</code>）与 <code class="mono">MD.EXT / SD.QUAL</code> 扩展槽</div>
         </div>
       </div>
       <div class="filter-row">
@@ -650,8 +650,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="card" style="margin-bottom:0; padding:16px 18px;">
           <div class="card-hd" style="margin-bottom:10px; padding-bottom:8px;">
             <div>
-              <h2 style="font-size:14px;">ALCOA+ 不可篡改链式审计日志 <code class="mono">EV.REVIEW</code></h2>
-              <div class="desc" style="font-size:11px;">只增不改 · 每条裁决绑定前序哈希形成不可篡改链</div>
+              <h2 style="font-size:14px;">ALCOA+ 不可篡改链式审计日志 <code class="mono">EV.REVIEW / DQ.AUDIT</code></h2>
+              <div class="desc" style="font-size:11px;">只增不改 · 对齐 v0.10 DQ.AUDIT (OR_PERSON_ID 必填) 与 HP.FINAL 带时区留痕</div>
             </div>
             <span class="badge b-green" id="auditChainBadge">SHA-256 哈希链校验通过</span>
           </div>
@@ -679,18 +679,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
 
     <div class="rt-grid" id="rtCards"></div>
+    <div id="rtPartialBanner"></div>
 
     <div class="card">
       <div class="card-hd">
         <div>
-          <h2>F1 CDISCPILOT01 全部 6 条真实界限符记录回读比对明细（白皮书 5.8 节实证）</h2>
-          <div class="desc">逐条校验原文件 <code class="mono">LBORRES / LBSTRESC / LBSTRESN</code> 与 MODM 回导文件的一致性</div>
+          <h2>F1 CDISCPILOT01 全部 6 条真实界限符记录回读比对明细（白皮书 v0.10 5.8 节实证）</h2>
+          <div class="desc">逐条校验原文件 <code class="mono">LBORRES / LBSTRESC / LBSTRESN</code> 与 MODM 回导文件的一致性（含 v0.10 双尺度限定符）</div>
         </div>
         <span id="rtQualBadge" class="badge b-green">6 / 6 100% 保真通过</span>
       </div>
       <div class="rt-tip-box">
         💡 <strong>为什么正确回导时 <code class="mono">LBSTRESN</code> 必须留空（<code class="mono">NULL</code>）？</strong>
-        <code class="mono">&lt;40 mg/dL</code> 表示检验结果<strong>低于仪器检测下限（LLOD）</strong>，而非精确测得等于 40。按 CDISC SDTM 与 FDA/NMPA（Pinnacle 21）申报规范，只要字符列 <code class="mono">LBSTRESC</code> 含 <code class="mono">&lt;/&gt;</code> 界限符，纯数值列 <code class="mono">LBSTRESN</code> 必须严守留空；界限符号与阈值由 MODM 独立字段 <code class="mono">QUALIFIER + BOUND_VALUE</code> 结构化承载，严禁伪造为实测数值。
+        <code class="mono">&lt;40 mg/dL</code> 表示检验结果<strong>低于仪器检测下限（LLOD）</strong>，而非精确测得等于 40。按 CDISC SDTM 与白皮书 v0.10（p.32/467）规范，只要字符列 <code class="mono">LBSTRESC</code> 含 <code class="mono">&lt;/&gt;</code> 界限符，纯数值列 <code class="mono">LBSTRESN</code>（MODM <code class="mono">STD_NUM</code>）必须严守留空；原尺度与标准尺度分别由 <code class="mono">QUALIFIER + BOUND_VALUE</code> 与 <code class="mono">STD_QUALIFIER + STD_BOUND</code> 独立承载，严禁伪造为实测数值。
       </div>
       <div class="tbl-wrap">
         <table>
@@ -1016,7 +1017,9 @@ const LASER_TYPE_CN = {
 function renderLaserStage() {
   const fmBadge = document.getElementById('fmSpecBadge');
   if (fmBadge && PAYLOAD.field_mappings_spec) {
-    fmBadge.textContent = `声明式规则：${PAYLOAD.field_mappings_spec.file} (${PAYLOAD.field_mappings_spec.total_rules} 条)`;
+    const mpCnt = (PAYLOAD.mapping_principles_spec && PAYLOAD.mapping_principles_spec.total_principles) || 16;
+    const fmCnt = PAYLOAD.field_mappings_spec.total_rules || 0;
+    fmBadge.textContent = `双层规则：${mpCnt} 条通用元规则 + ${fmCnt} 条全量源列 (AUTO_SUPP)`;
   }
   const ex = PAYLOAD.laser_examples[activeLaserIdx];
   const stage = document.getElementById('laserStage');
@@ -1124,7 +1127,7 @@ function renderBrowser() {
       if (isExp) {
         html += `<tr><td colspan="7" style="padding:10px 14px; background:#f8fafc;">
           <div class="detail-drawer">
-            <div style="font-weight:800; font-size:12.5px; color:var(--ink);">🔎 字段级映射轨迹 MAP_TRACE（原文件行号定位：<code>${esc(r.dg_loc)}</code>）</div>
+            <div style="font-weight:800; font-size:12.5px; color:var(--ink);">🔎 字段级映射轨迹 IX.TRACE / MAP_TRACE（原文件行号定位：<code>${esc(r.dg_loc)}</code>）</div>
             <div class="trace-grid">
               ${(r.map_trace||[]).map(t => `
                 <div class="trace-item">
@@ -1168,108 +1171,108 @@ window._toggleBr = i => { expandedRowIdx = (expandedRowIdx === i ? null : i); re
 window._goBrPage = p => { brPage = p; expandedRowIdx = null; renderBrowser(); };
 window._setBrPageSize = sz => { brPageSize = Number(sz) || 10; brPage = 1; expandedRowIdx = null; renderBrowser(); };
 
-// ==================== TAB 3: TOPOLOGY CONSTELLATION ====================
+// ==================== TAB 3: TOPOLOGY CONSTELLATION (v0.10: 629 Entities) ====================
 const TOPO_DETAILS = {
   'ST.STUDY': {
-    entities: ['ST.STUDY (研究主表)', 'ST.SITE (研究中心)'],
+    entities: ['ST.STUDY (研究主表 · v0.10 增 STUDYID)', 'ST.SITE (研究中心)'],
     parents: ['无（顶层项目/研究根实体）'],
     children: ['NC.STUDY', 'CT.TRIAL', 'PH.SUBJECT', 'ET.GRANT', 'DG.FILE'],
     sources: ['E1 PDS', 'E2 Open TG-GATEs', 'E3 NTP/CEBS', 'F1 CDISCPILOT01', 'F2 IST RCT', 'F3 MIMIC-IV'],
-    rules: ['A 域先写父表再写子表', '全层级唯一路径锚点']
+    rules: ['MP-01 A 域先写父表再写子表', '全层级唯一路径锚点']
   },
-  'PH.SUBJECT': {
-    entities: ['PH.SUBJECT (去标识主体主表)'],
+  'PH.SUBJECT / DEMO': {
+    entities: ['PH.SUBJECT (去标识主体 · v0.10 增 USUBJID 保前导零)', 'PH.DEMO (v0.10 新增研究人口学快照)'],
     parents: ['ST.STUDY', 'B · GN.TAX (物种存根)'],
-    children: ['NC.SUBJECT', 'CT.ENROLL', 'CL.VISIT', 'HP.SPECIMEN', 'LB.LAB', 'AE.EVENT'],
-    sources: ['全部 6 套真实库（30,644 去标识个体）'],
-    rules: ['严禁落库个人直接 PII', 'F-R03 多次筛选共用同一主体 ID']
+    children: ['NC.SUBJECT', 'CT.ENROLL', 'CL.VISIT', 'HP.SPECIMEN (0..1)', 'LB.LAB (R)', 'AE.EVENT'],
+    sources: ['全部 6 套真实库（27,255 去标识个体）'],
+    rules: ['MP-01 严禁落库个人直接 PII', 'F-R03 多次筛选共用同一主体 ID']
   },
   'DG.FILE / DG.LOC': {
     entities: ['DG.FILE (不可变文件哈希)', 'DG.LOC (行号/页码物理定位)', 'DG.SNAP (不可变锁库快照)'],
     parents: ['ST.STUDY'],
-    children: ['全库 E/F 域事实表溯源外键', 'EV.ITEM'],
-    sources: ['全部 11 份真实原始文件 (XPT/CSV/TSV)'],
-    rules: ['SHA-256 原件防篡改', 'F-R08 锁库快照不可覆盖']
+    children: ['全库 E/F 域事实表溯源外键', 'SD.RECORD', 'EV.ITEM'],
+    sources: ['全部真实原始文件 (XPT/CSV/GZ)'],
+    rules: ['MP-03 物理行号与 MISEQ/LBSEQ 严格分轨', 'F-R08 锁库快照不可覆盖']
   },
   'ET.GRANT / ET.CHECK': {
-    entities: ['ET.GRANT (伦理/用途授权)', 'ET.CHECK (AI/科研/申报门禁核验)'],
+    entities: ['ET.GRANT (授权版本 · v0.10 增 PERMISSION/VALID_FROM)', 'ET.CHECK (用途判定)', 'ET.WITHDRAW + ID.IMPACT (撤回血缘)'],
     parents: ['ST.STUDY'],
-    children: ['L3 一源三用出口过滤视图'],
+    children: ['L3 一源三用出口过滤视图', 'ID.IMPACT 下游血缘排查'],
     sources: ['全部 6 套真实库授权策略 + HCD 剥离标记'],
-    rules: ['用途授权与质量门禁正交解耦', 'HCD 对照组独立剥离']
+    rules: ['MP-14 用途授权与质量门禁正交解耦', 'HCD 对照组独立剥离']
   },
-  'DQ.RESULT / ISSUE': {
-    entities: ['DQ.RESULT (质检执行结果)', 'DQ.ISSUE (质疑与缺陷工单)'],
-    parents: ['ST.STUDY', 'DG.LOC'],
+  'DQ.RESULT / AUDIT': {
+    entities: ['DQ.RESULT (v0.10 增 DECISION + CHECKED_AT)', 'DQ.ISSUE (质疑)', 'DQ.AUDIT (v0.10 OR_PERSON_ID 升必填 1)'],
+    parents: ['ST.STUDY', 'DG.LOC', 'OR.PERSON (1)'],
     children: ['EV.REVIEW (仲裁闭环)', 'L3 AI 训练门禁'],
-    sources: ['6 套真实库 18 条 A–E 争议 + 2 条正向留证'],
-    rules: ['E-R01~08', 'F-R01~09', 'A–E 五类分流不删数']
+    sources: ['6 套真实库实测 A–E 争议 + F-R10 PARTIAL 核查'],
+    rules: ['E-R01~09', 'F-R01~10', 'A–E 五类分流不删数']
   },
-  'IX.MAP / MD.EXT': {
-    entities: ['IX.MAP (声明式映射规则 · config/field_mappings.yaml 60 条)', 'MD.EXT / SUPP (专属字段扩展槽)'],
-    parents: ['DG.FILE'],
-    children: ['全库字段转换轨迹 MAP_TRACE'],
-    sources: ['config/field_mappings.yaml (6 套库×10条) + TG-GATEs/IST 专属列'],
-    rules: ['规则与代码解耦外置 YAML', '严禁丢弃源表多出字段']
+  'IX.MAP / IX.TRACE / MD.EXT': {
+    entities: ['IX.MAP (123 条全量源列映射)', 'IX.TRACE (v0.10 正式升格逐值凭据实体)', 'MD.EXT / SD.QUAL (AUTO_SUPP 无损兜底)'],
+    parents: ['DG.FILE', 'SD.CELL'],
+    children: ['config/mapping_principles.yaml (16 条元规则)', 'config/field_mappings.yaml (123 条全量源列)'],
+    sources: ['双层声明式 YAML + 6 套库专属扩展列'],
+    rules: ['MP-04 双轨投影', 'MP-16 AUTO_SUPP 零静默丢列']
   },
-  'NC (6实体)': {
-    entities: ['NC.STUDY (设计)', 'NC.SYSTEM (实验体系)', 'NC.ARM (给药组)', 'NC.SUBJECT (动物个体)', 'NC.ARTICLE (受试物)', 'NC.GLP (GLP 声明)'],
+  'NC (6基本+2扩展)': {
+    entities: ['NC.STUDY/SYSTEM/ARM/SUBJECT/ARTICLE/GLP (6 基本)', 'NC.EVENT (v0.10 新增事件事实)', 'NC.EXPOSURE (v0.10 新增暴露记录)'],
     parents: ['ST.STUDY', 'PH.SUBJECT', 'H · DC.VERSION'],
     children: ['HP.SPECIMEN', 'NO.OBS', 'NT.STUDY'],
-    sources: ['E1 PHUSE PDS', 'E2 Open TG-GATEs', 'E3 NIH NTP/CEBS'],
+    sources: ['E1 PHUSE PDS (DM 8 列入 NC.SUBJECT)', 'E2 Open TG-GATEs', 'E3 NIH NTP/CEBS'],
     rules: ['E-R01 禁造假个体', 'E-R02 GLP 状态禁推断']
   },
-  'HP (6实体)': {
-    entities: ['HP.SPECIMEN (组织标本)', 'HP.SLIDE (玻片切片)', 'HP.IMAGE (WSI 影像)', 'HP.FINDING (原始发现)', 'HP.READ (逐人阅片)', 'HP.FINAL (终裁结论)'],
-    parents: ['NC.SUBJECT', 'B · IM.IMAGE (WSI 存根)', 'DG.LOC'],
+  'HP (6基本+16扩)': {
+    entities: ['HP.SPECIMEN (NC_SUBJECT_ID 0..1)', 'HP.SLIDE', 'HP.IMAGE', 'HP.FINDING (v0.10 扩 16 字段/RAW_RESULT 改 C)', 'HP.READ (必填原文+时区)', 'HP.FINAL (必填人+时区)'],
+    parents: ['NC.SUBJECT (0..1)', 'B · IM.IMAGE (WSI 存根)', 'SD.RECORD / DG.LOC'],
     children: ['NT.FINDING', 'SD.CHECK (SEND MI 回读)'],
-    sources: ['E1 PHUSE PDS (2,447 行)', 'E2 Open TG-GATEs (12,861 行)'],
-    rules: ['E-R03 病理三层解耦', 'E-R04 严重度禁倒填', 'E-R05 WSI 防盲连', 'E-C-SPFLG 自发/药源互斥']
+    sources: ['E1 PHUSE PDS (2,447 行 · 含 MIBODSYS/MIANTREG 等)', 'E2 Open TG-GATEs (12,861 行)'],
+    rules: ['E-R03 病理三层与时间戳刚性化', 'E-R04 严重度禁倒填并锁 SEVERITY_VERSION', 'E-R05 WSI 防盲连', 'E-R09 未评估态与 PARTIAL']
   },
-  'NO (4实体)': {
+  'NO (4基本)': {
     entities: ['NO.OBS (一般观察)', 'NO.TEST (临检/器官重)', 'NO.STATUS (在组转归状态)', 'NO.GROUP (组级汇总)'],
     parents: ['NC.SUBJECT', 'NC.ARM', 'DG.LOC'],
     children: ['NT.OBS'],
     sources: ['E3 NIH NTP/CEBS (临检 2,000 + 器官重 2,000)'],
     rules: ['E-R01 个体/组级严格分表', 'E-R08 分母联动转归', 'E-B-UNIT 单位换算双轨']
   },
-  'NT (5实体)': {
+  'NT (5基本)': {
     entities: ['NT.STUDY (毒理研究)', 'NT.RECORD (判读记录)', 'NT.OBS (毒理观察)', 'NT.FINDING (毒理发现)', 'NT.TK (伴随毒代关联)'],
     parents: ['NC.STUDY', 'HP.FINAL', 'NO.TEST'],
     children: ['EV.ITEM (毒理争议证据)'],
     sources: ['E1 PDS', 'E2 Open TG-GATEs (263 项研究)'],
     rules: ['E-R06 判读修订不覆写', 'E-R07 关键研究标志禁瞎猜']
   },
-  'CT (7实体)': {
+  'CT (7基本)': {
     entities: ['CT.TRIAL (试验主表)', 'CT.ARM (分组)', 'CT.EPOCH (阶段)', 'CT.VISIT (计划访视)', 'CT.SCREEN (筛选)', 'CT.ENROLL (入组)', 'CT.CHANGE (方案变更)'],
     parents: ['ST.STUDY', 'PH.SUBJECT'],
     children: ['CL.VISIT', 'CX.EXP', 'LB.LAB', 'AE.EVENT'],
     sources: ['F1 CDISCPILOT01', 'F2 IST 国际卒中 RCT', 'F3 MIMIC-IV Demo'],
     rules: ['F-R03 筛选次数≠入组人数']
   },
-  'CL (5实体)': {
-    entities: ['CL.VISIT (实际访视)', 'CL.HIST (既往史)', 'CL.DISP (处置转归)', 'CL.DEVIATION (方案偏离)', 'CL.DEATH (死亡记录)'],
+  'CL (5基本)': {
+    entities: ['CL.VISIT (实际访视)', 'CL.HIST (v0.10 扩 STANDARD_TERM/START/END_TEXT)', 'CL.DISP (v0.10 扩 REPORTED/CATEGORY)', 'CL.DEVIATION', 'CL.DEATH'],
     parents: ['CT.TRIAL', 'CT.VISIT (0..1)', 'PH.SUBJECT'],
-    children: ['LB.LAB', 'AE.EVENT', 'EF.OUTCOME'],
+    children: ['LB.LAB (0..1)', 'AE.EVENT', 'EF.OUTCOME'],
     sources: ['F1 CDISCPILOT01 (SV 3,559)', 'F2 IST RCT (19,435 随访)'],
     rules: ['F-R04 VISITNUM 禁作主键（计划外访视剥离）', 'WP-5.6 v1→v2 双版留痕']
   },
-  'LB (6实体)': {
-    entities: ['LB.TEST (检验项目)', 'LB.LAB (检验结果)', 'LB.RANGE (参考区间)', 'LB.VITAL (生命体征)', 'LB.ECG (心电图)', 'LB.EXAM (体格检查)'],
-    parents: ['CT.TRIAL', 'CL.VISIT', 'PH.SUBJECT'],
+  'LB (6基本·受试者级)': {
+    entities: ['LB.TEST', 'LB.LAB (v0.10 升受试者级/CL_VISIT_ID 0..1/扩 13 项)', 'LB.RANGE (v0.10 扩 10 项含有效期)', 'LB.VITAL/ECG/EXAM'],
+    parents: ['PH.SUBJECT (R)', 'CL.VISIT (0..1)', 'LB.TEST', 'SD.RECORD'],
     children: ['SD.CHECK (SDTM LB 回读 59,580 行)'],
-    sources: ['F1 CDISCPILOT01 (59,580 行)', 'F3 MIMIC-IV Demo (107,727 行)'],
-    rules: ['F-R01 界限符禁转实测数值', 'F-R02 参考范围四元组校验', 'F-R06 检验异常禁自动升 AE', 'F-R09 回读保真']
+    sources: ['F1 CDISCPILOT01 (59,580 行 · 14,096 PARTIAL)', 'F3 MIMIC-IV Demo (107,727 行 · RWE 无需虚构访视)'],
+    rules: ['F-R01 双尺度界限符禁转数值', 'F-R02 参考范围五要素+有效期不重叠', 'F-R06 禁自动升 AE', 'F-R10 PARTIAL 暂停判读']
   },
-  'AE (6实体)': {
-    entities: ['AE.EVENT (不良事件原文)', 'AE.CODE (MedDRA 编码版次)', 'AE.SERIOUS (严重性依据)', 'AE.CAUSE (因果判定)', 'AE.FOLLOW (随访)', 'AE.ACTION (采取措施)'],
+  'AE (6基本)': {
+    entities: ['AE.EVENT (v0.10 增 START/END_TEXT/OUTCOME)', 'AE.CODE (增 PREFERRED_TERM/PT_CODE)', 'AE.SERIOUS (增 SERIOUS_FLAG)', 'AE.CAUSE/FOLLOW/ACTION'],
     parents: ['CT.TRIAL', 'PH.SUBJECT', 'DG.LOC'],
     children: ['EV.ITEM (安全性证据)'],
     sources: ['F1 CDISCPILOT01 (AE 961 行)'],
     rules: ['F-R05 部分日期禁静默填补', 'F-R06 AE 五层解耦与禁自动升格']
   },
   'CX / EF / CR': {
-    entities: ['CX.EXP/CM (用药暴露/合并用药)', 'EF.OUTCOME/QUESTION/REVIEW (疗效与 PRO)', 'CR.ITEM/QUERY/LOCK (质疑与锁库)'],
+    entities: ['CX.EXP/CM (v0.10 增 EXPOSURE_NAME/AMOUNT)', 'EF.OUTCOME/QUESTION (增 ANSWER 1024)', 'CR.CASE/ITEM/QUERY/LOCK (CL_VISIT_ID 0..1)'],
     parents: ['CT.TRIAL', 'PH.SUBJECT', 'DG.SNAP'],
     children: ['EV.REVIEW', 'L3 CTD/申报出口'],
     sources: ['F1 CDISCPILOT01 (CM/MH)', 'F2 IST RCT (结局与缺失四分法)'],
@@ -1280,10 +1283,10 @@ const TOPO_DETAILS = {
     parents: ['NCBI Taxonomy 外部受控词表'],
     children: ['PH.SUBJECT', 'NC.SYSTEM'],
     sources: ['大鼠 (10116) / 小鼠 (10090) / 人类 (9606)'],
-    rules: ['仅建外键存根，不拉起 B 域 12 个组学子模型']
+    rules: ['仅建外键存根，不拉起 B 域其余组学子模型']
   },
-  'B · IM.IMAGE': {
-    entities: ['B · IM.IMAGE (WSI 全切片影像指针存根)'],
+  'B · IM.IMAGE (+FRAME)': {
+    entities: ['B · IM.IMAGE (WSI 全切片指针存根)', 'v0.10 预留 IM.FRAME (金字塔坐标系) 与 IM.ANNOTATION (人工/算法分离)'],
     parents: ['对象存储 / 外部影像仓 URI'],
     children: ['HP.IMAGE', 'HP.FINDING'],
     sources: ['E2 Open TG-GATEs (52,879 条 WSI 切片索引)'],
@@ -1296,17 +1299,17 @@ const TOPO_DETAILS = {
     sources: ['E1/E2 GLP 声明占位', 'F2 IST 方案 PDF'],
     rules: ['E-R02 无签署文档不得推定 GLP=YES', '不拉起 H 域其余 7 个注册子模型']
   },
-  'SD.CHECK': {
-    entities: ['SD.CHECK (标准导出回读保真校验记录)'],
+  'SD.CHECK / RECORD / QUAL': {
+    entities: ['SD.CHECK (导出回读校验)', 'v0.10 新增 SD.RECORD / SD.CELL / SD.QUAL / SD.PARTY 制表底座'],
     parents: ['DG.SNAP', 'HP.FINDING', 'LB.LAB'],
     children: ['L3-③ CTD / SEND·SDTM 出口放行单'],
     sources: ['E1 SEND MI (2,447 行 100%)', 'F1 SDTM LB (59,580 行 100%)'],
-    rules: ['F-R09 导出回读零失真闭环', '丢界限符或 NULL 变数值即拦截']
+    rules: ['F-R09 & R01–R03 导出回读零失真闭环', '原样回读与专业投影 PARTIAL 分层核验']
   },
   'EV.ITEM / EV.REVIEW': {
     entities: ['EV.ITEM (证据条目)', 'EV.REVIEW (专家裁决与 ALCOA+ 链式审计)'],
     parents: ['DQ.ISSUE', 'DG.LOC'],
-    children: ['arbitrations.yaml 确定性重放账本'],
+    children: ['arbitrations.yaml (v0.10 语义对齐) 确定性重放账本'],
     sources: ['Tab 4 真实库 3 项 + 沙盒 2 项裁决审计链'],
     rules: ['APPEND-ONLY 只增不改', '重洗 100 次历史裁决 100% 自动重放']
   }
@@ -1390,7 +1393,7 @@ window._inspectTopo = (gKey, ni, el) => {
     ` : ''}
     <div class="insp-sec" style="font-size:11.5px; color:var(--muted); line-height:1.55;">
       <strong>所属分组：</strong>${esc(grp.label)}<br>
-      <strong>落表策略：</strong>${gKey==='A_BACKBONE'?'先写 A 域公共父表，再写 E/F 域业务子表（保证外键不断链）':gKey==='EXTERNAL_STUBS'?'外部极简存根表（仅登记主键与指针，不拉起未引用大域）':gKey==='G_EVIDENCE_EXCHANGE'?'由清洗裁决与导出回读流程顺流自动产出':'E/F 域一期核心 MVP 实体，100% 对齐白皮书 v0.8 实体代码'}
+      <strong>落表策略：</strong>${gKey==='A_BACKBONE'?'先写 A 域公共父表，再写 E/F 域业务子表（保证外键不断链）':gKey==='EXTERNAL_STUBS'?'外部极简存根表（仅登记主键与指针，不拉起未引用大域）':gKey==='G_EVIDENCE_EXCHANGE'?'由清洗裁决与导出回读流程顺流自动产出':'E/F 域一期核心 MVP 实体，100% 对齐白皮书 v0.10 三层实体规范（629 实体 = 476 基本 + 118 制表 + 35 扩展）'}
     </div>`;
 };
 
@@ -1441,13 +1444,15 @@ function initArbState() {
 }
 
 function toSimpleYaml(list) {
-  let out = `# arbitrations.yaml (Deterministic Replay Ledger)\nschema_version: "modm-v0.8-ef-v1.0"\nledger_mode: "APPEND_ONLY_DETERMINISTIC_REPLAY"\ndecisions:\n`;
+  const sVer = (PAYLOAD.arbitrations && PAYLOAD.arbitrations.schema_version) || 'modm-v0.10-ef-v2.0';
+  let out = `# arbitrations.yaml (Deterministic Replay Ledger · MODM v0.10 Aligned)\nschema_version: "${sVer}"\nledger_mode: "APPEND_ONLY_DETERMINISTIC_REPLAY"\ndecisions:\n`;
   list.forEach(d => {
     out += `  - conflict_key: "${d.conflict_key}"\n`;
     out += `    scope: "${d.scope}"\n`;
     out += `    entity_target: "${d.entity_target}"\n`;
     out += `    conflict_class: "${d.conflict_class}"\n`;
     out += `    status: "${d.status}"\n`;
+    if (d.audit_action_code) out += `    audit_action_code: "${d.audit_action_code}"\n`;
     out += `    reviewer_id: "${d.reviewer_id}"\n`;
     out += `    decided_at: ${d.decided_at ? `"${d.decided_at}"` : 'null'}\n`;
     out += `    final_value: ${d.final_value ? `"${d.final_value}"` : 'null'}\n`;
@@ -1692,13 +1697,25 @@ function renderRoundTrip() {
       </div>`;
   }).join('');
 
+  const pb = document.getElementById('rtPartialBanner');
+  if (pb && PAYLOAD.f1_projection_audit) {
+    const a = PAYLOAD.f1_projection_audit;
+    pb.innerHTML = `
+      <div class="rt-tip-box" style="background:#fffbeb; border-color:#fde68a; border-left-color:#d97706; color:#92400e; margin-bottom:18px;">
+        🧭 <strong>白皮书 v0.10 双层口径实证（原样回读通过 ≠ 全量可直接进区间判读 · F-R10）：</strong>
+        在 F1 <code class="mono">CDISCPILOT01</code> 全部 <strong>${fmt(a.total_lb_rows)}</strong> 行原样回读 100% 保真基础上，转入专业表 <code class="mono">LB.LAB</code> 时经实测：
+        <strong>${fmt(a.ready_rows)}</strong> 行达到 <code class="mono">PROJECTION_STATE = READY</code>；
+        <strong>${fmt(a.partial_rows)}</strong> 行因缺参考限/缺单位/标准限整数截断或区间冲突（${fmt(a.std_range_nrind_disagree_rows)} 行）标为 <code class="mono">PARTIAL</code> 暂停区间重算，其中原报告 <strong>${fmt(a.partial_hl_preserved)}</strong> 条 HIGH/LOW 与 <strong>${fmt(a.partial_abnormal_preserved)}</strong> 条 ABNORMAL 全数保留于 <code class="mono">NORMAL_FLAG</code>（对标 ${esc(a.wp_v010_ref)}）。
+      </div>`;
+  }
+
   const f1Quals = PAYLOAD.browser_samples.filter(r => r.dataset_id === 'F1_PHUSE_CDISCPILOT01_SDTM' && r.entity === 'LB.LAB');
   document.getElementById('rtQualBadge').className = 'badge ' + (attackSimOn ? 'b-red' : 'b-green');
   document.getElementById('rtQualBadge').textContent = attackSimOn ? '🚨 0 / 6 阻断（检测到界限值被强填实测数值！）' : '✅ 6 / 6 100% 保真通过';
 
   document.getElementById('rtQualBody').innerHTML = f1Quals.map(r => {
     const traces = r.map_trace || [];
-    const tQual = traces.find(t => t.src === 'LBORRES' && (t.dst || '').includes('QUALIFIER')) || traces[0] || { raw: '', val: '' };
+    const tQual = traces.find(t => t.src === 'LBORRES' && (t.dst || '').includes('QUALIFIER')) || traces[1] || { raw: '', val: '' };
     const tStdC = traces.find(t => t.src === 'LBSTRESC') || traces[2] || { raw: '', val: '' };
     const fakeNum = (tStdC.raw || '').replace(/[<>=]/g, '');
     const parts = (r.composite_path || '').split('.');
@@ -1708,7 +1725,7 @@ function renderRoundTrip() {
       <td class="mono" style="font-weight:700;">${esc(parts[4] || '')}</td>
       <td class="mono">${esc(tQual.raw)}</td>
       <td class="mono">${esc(tStdC.raw)}</td>
-      <td class="mono" style="color:var(--blue);">${esc(tQual.val)}</td>
+      <td class="mono" style="color:var(--blue);">${esc(tQual.val)}<div style="font-size:10.5px; color:var(--teal);">${esc(tStdC.val)}</div></td>
       <td class="mono" style="font-weight:800; color:${attackSimOn?'var(--red)':'var(--green)'};">${attackSimOn ? esc(fakeNum) + ' ⚠️(违规强填!)' : 'NULL (严格保真)'}</td>
       <td>${attackSimOn ? '<span class="badge b-red">BLOCKED (F-R01/F-R09)</span>' : '<span class="badge b-green">PASS 零失真</span>'}</td>
     </tr>`;

@@ -1,11 +1,12 @@
 # MODM Nonclinical (E-Domain) & Clinical (F-Domain) Data Governance Practice
 
-面向生物医药 **MODM（Model-Oriented Data Model，面向建模的企业级逻辑数据模型）** 的非临床（E 域）与临床（F 域）双域数据整治实践仓库。  
-包含 **6 套纯真实公开数据集**（压缩归档）、**17 条防呆红线清洗流水线**、**A–E 五类争议分流与声明式裁决账本**、**已清洗成品 SQLite 数据库与建表 SQL**、**SEND / SDTM 导出回读零失真校验**，以及与后端 100% 解耦的**单文件离线透明质检工作台**生成器。
+面向生物医药 **MODM（Model-Oriented Data Model，面向建模的企业级逻辑数据模型，对齐白皮书 v0.10：629 实体 = 476 基本 + 118 制表 + 35 扩展）** 的非临床（E 域）与临床（F 域）双域数据整治实践仓库。  
+包含 **6 套纯真实公开数据集**（压缩归档）、**双层声明式映射契约（16 条通用元规则 `mapping_principles.yaml` + 123 条全量底层字段 `field_mappings.yaml` + `AUTO_SUPP` 兜底）**、**A–E 五类争议分流与声明式裁决账本**、**已清洗成品 SQLite 数据库与建表 SQL**、**SEND / SDTM 导出回读零失真校验**，以及与后端 100% 解耦的**单文件离线透明质检工作台**。
 
-> **⚠️ 两种使用方式（请按需选择）**  
-> 1. **直接查看已清洗好的数据库（免跑代码）**：打开 [`output/prebuilt/modm_ef_schema.sql`](output/prebuilt/modm_ef_schema.sql) 即可浏览全部 20 张表建表 SQL；解压 [`output/prebuilt/modm_ef_middle_layer.db.zip`](output/prebuilt/modm_ef_middle_layer.db.zip) 即可直接用 SQLite 工具查询 210,570 条治理后记录。  
-> 2. **从原始数据重新跑一遍整治并生成交互网页**：6 套原始数据集已压缩存放在 [`data/archives/`](data/archives/README_请先解压.md)（7 个 `.zip`，合计 21.62 MB），**运行脚本前请务必先执行解压**：
+> **⚠️ 三种使用方式（请按需选择）**  
+> 1. **零代码直接打开离线质检工作台**：直接下载并用浏览器打开 [`reports/modm_ef_governance_workbench.html`](reports/modm_ef_governance_workbench.html) 即可交互浏览 5 大质检视图；  
+> 2. **直接查看已清洗好的数据库（免跑代码）**：打开 [`output/prebuilt/modm_ef_schema.sql`](output/prebuilt/modm_ef_schema.sql) 即可浏览全部 20 张表建表 SQL（含 v0.10 附录 H 扩展字段）；解压 [`output/prebuilt/modm_ef_middle_layer.db.zip`](output/prebuilt/modm_ef_middle_layer.db.zip) 即可直接用 SQLite 工具查询 210,570 条治理后记录；  
+> 3. **从原始数据重新跑一遍整治并生成交互网页**：6 套原始数据集已压缩存放在 [`data/archives/`](data/archives/README_请先解压.md)（7 个 `.zip`，合计 21.62 MB），**运行脚本前请务必先执行解压**：
 >    ```bash
 >    python scripts/unpack_datasets.py
 >    ```
@@ -19,7 +20,7 @@
 | **入库纯真实记录** | **210,570 条** | 非临床 E 域 `19,308` 条 + 临床 F 域 `191,262` 条（2 项演练沙盒物理隔离，不计入总数） |
 | **去标识个体主索引** | **27,255 个** | 跨 6 套公开库的实验动物与临床受试者 |
 | **SEND / SDTM 导出回读** | **62,027 / 62,027（100.00%）** | `E1 MI`（2,447 行）+ `F1 LB`（59,580 行）逐格比对零失真（含 `<40` 界限符与 `NULL` 保护） |
-| **标准中间层与工作台** | **20 业务表 / 60 条外置映射 / 235 KB 单文件** | SQLite 标准库（`ix_map` 60 条规则）+ 零外部依赖离线 HTML 交互质检工作台 |
+| **标准中间层与双层映射** | **20 业务表 / 16 条元规则 + 123 条全量源列映射** | SQLite 标准库（`ix_map` 123 行 + `AUTO_SUPP` 兜底 + F1 `PROJECTION_STATE=PARTIAL` 实证核查）+ 零外部依赖离线 HTML 工作台 |
 
 ---
 
@@ -85,8 +86,11 @@ modm-ef-governance/
 ├── requirements.txt                       # Python 依赖清单
 ├── .gitignore                             # 忽略解包数据、本地环境与运行临时产物
 ├── config/
-│   ├── field_mappings.yaml                # 6 套库 × 10 条 = 60 条声明式字段映射规则（写入 ix_map，QA 可直接审阅）
-│   └── arbitrations.yaml                  # 专家声明式裁决账本（支持重洗 100 次自动重放）
+│   ├── mapping_principles.yaml            # 通用映射元规则层（16 条，不绑定任何表头名，可供任意 AI 泛化复用）
+│   ├── field_mappings.yaml                # 全量底层具体字段映射层（123 条，覆盖 6 套库实读源列 + AUTO_SUPP 兜底）
+│   └── arbitrations.yaml                  # 专家声明式裁决账本（对齐 v0.10 HP.FINAL/DQ.AUDIT，支持重洗 100 次自动重放）
+├── reports/
+│   └── modm_ef_governance_workbench.html  # 单文件纯离线 5-Tab 透明质检工作台（直接用浏览器打开即可交互）
 ├── data/
 │   └── archives/                          # 6 套公开数据集精简压缩包（使用前请先解压）
 │       └── README_请先解压.md
