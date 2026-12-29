@@ -7,8 +7,10 @@ __pycache__/
 .pytest_cache/
 
 # Internal presentation decks, templates & notes (kept locally only, NEVER push to GitHub)
+# Note: Only the sanitized single-file offline workbench HTML is explicitly tracked via negation.
 ppt_汇报/
-reports/
+reports/*
+!reports/modm_ef_governance_workbench.html
 
 # Unpacked datasets (run `python scripts/unpack_datasets.py` to generate locally)
 data/raw/
