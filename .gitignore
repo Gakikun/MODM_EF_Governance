@@ -1,0 +1,28 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Internal presentation decks, templates & notes (kept locally only, NEVER push to GitHub)
+ppt_汇报/
+reports/
+
+# Unpacked datasets (run `python scripts/unpack_datasets.py` to generate locally)
+data/raw/
+data/extracted/
+
+# Generated runtime artifacts (output/prebuilt/ IS tracked for direct DB inspection)
+output/*.db
+output/*.db-journal
+output/*.json
+output/*.md
+output/roundtrip/
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

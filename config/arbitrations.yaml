@@ -1,0 +1,106 @@
+# MODM E+F 声明式专家裁决账本 (Declarative Expert Arbitration Ledger)
+# 原则：清洗脚本升级或全量重跑 100 次时，按 conflict_key 自动确定性重放专家裁决，绝不丢失历史人工判断。
+# 注意：sandbox_cases 仅用于“冲突演练沙盒”演示，严禁混入纯真实公开库统计口径！
+schema_version: "modm-v0.8-ef-v1.0"
+ledger_mode: "APPEND_ONLY_DETERMINISTIC_REPLAY"
+
+decisions:
+  - conflict_key: "SANDBOX::HP::PDS2014-0006::GLAND_ADRENAL::MISEQ_261"
+    scope: "SANDBOX_DEMO"
+    domain: "E_NONCLINICAL"
+    entity_target: "HP.FINAL"
+    conflict_class: "Class C"
+    rule_id: "E-R03 / E-R04"
+    status: "PENDING"
+    evidence_a:
+      source: "HP.READ #READ-01 (初审病理学家 OR-PATH-01)"
+      value: "Vacuolization, cortex, diffuse, grade 1 (MISEV=MILD)"
+      locator: "E1_PHUSE_PDS_SEND/mi.xpt#row:261"
+    evidence_b:
+      source: "HP.READ #READ-02 (同行评议病理学家 OR-PATH-02)"
+      value: "Vacuolization, cortex, diffuse, grade 2 (MISEV=MODERATE)"
+      locator: "PeerReview_Memo_v2.pdf#page:4"
+    recommended_action: "保留双方 HP.READ 独立意见，由终审病理学家在 HP.FINAL 出具裁决并绑定 EV.ITEM；严禁倒填覆盖原始 HP.FINDING.SEVERITY"
+    reviewer_id: "OR-PATH-LEAD-01"
+    decided_at: null
+    final_value: null
+
+  - conflict_key: "SANDBOX::CL::IST_v1_v2::RDATE_REVISION_CASCADE"
+    scope: "SANDBOX_DEMO"
+    domain: "F_CLINICAL"
+    entity_target: "EV.REVIEW / CL.DISP"
+    conflict_class: "Class C"
+    rule_id: "WP-5.6 / F-R08"
+    status: "PENDING"
+    evidence_a:
+      source: "IST v1 原始公开库 (Trials 2011 supp1)"
+      value: "RDATE/FDEADD 原始日期（已签发初版分析报告引用）"
+      locator: "IST dataset supp1 (1) trials 2011.csv#row:1"
+    evidence_b:
+      source: "IST v2 官方修订库 (IST_corrected.csv)"
+      value: "19,435 行日期与随访列全量脱敏/纠错修订版"
+      locator: "IST_corrected.csv#row:1"
+    recommended_action: "R2 作为新版本独立入库并经 PREV_ID 串联 R1；已签发报告对 R1 的引用不自动静默替换，逐项标为【需修订 / 有依据沿用 / 待查】"
+    reviewer_id: "OR-DM-LEAD-02"
+    decided_at: null
+    final_value: null
+
+  - conflict_key: "REAL::NC::TGGATES::MISSING_GLP_STATEMENT"
+    scope: "REAL_PUBLIC_E2"
+    domain: "E_NONCLINICAL"
+    entity_target: "NC.GLP"
+    conflict_class: "Class E"
+    rule_id: "E-R02"
+    status: "RESOLVED"
+    evidence_a:
+      source: "Open TG-GATEs 公开元数据"
+      value: "未附带签署的 GLP 合规声明文件 (DC.VERSION 缺失)"
+      locator: "open_tggates_pathology.csv#header"
+    evidence_b:
+      source: "白皮书 E-R02 红线校验器"
+      value: "禁止由毒理研究类别推断 GLP_STATUS=YES，须置为 UNKNOWN"
+      locator: "MODM_WP_v0.8#p.149"
+    recommended_action: "登记 NC.GLP.GLP_STATUS = UNKNOWN，允许进入科研与 AI 预训练快照（标明非 GLP 公开库），禁止直接用于 GLP 申报出口"
+    reviewer_id: "OR-QA-01"
+    decided_at: "2026-12-26T21:30:00Z"
+    final_value: "GLP_STATUS=UNKNOWN (NON_REGULATORY_RESEARCH_ONLY)"
+
+  - conflict_key: "REAL::HP::TGGATES::NO_SLIDE_NO_474_MISSING_WSI"
+    scope: "REAL_PUBLIC_E2"
+    domain: "E_NONCLINICAL"
+    entity_target: "HP.SLIDE / HP.IMAGE"
+    conflict_class: "Class D / E"
+    rule_id: "E-R05"
+    status: "RESOLVED"
+    evidence_a:
+      source: "open_tggates_pathology.csv (12,861 行)"
+      value: "474 条病理记录在图像表无匹配 WSI；且全表无 SLIDE_NO 编号"
+      locator: "open_tggates_pathology.csv#join_check"
+    evidence_b:
+      source: "白皮书 E-R05 红线校验器"
+      value: "缺切片编号时严禁仅按组织名盲连 WSI 图像；缺图记录阻断进入 WSI 多模态训练集"
+      locator: "MODM_WP_v0.8#p.25"
+    recommended_action: "474 条缺图病理标记 BLOCKED_FOR_WSI_ML（保留结构化病理用于表格分析）；其余 12,387 条仅按 [EXP_ID+GROUP_ID+INDIVIDUAL_ID+ORGAN] 四键关联并加挂 SLIDE_NO_ABSENT 告警标"
+    reviewer_id: "OR-PATH-LEAD-01"
+    decided_at: "2026-12-26T21:32:00Z"
+    final_value: "BLOCK_474_WSI_TRAINING_AND_FLAG_NO_SLIDE_NO"
+
+  - conflict_key: "REAL::HP::TGGATES::SP_FLG_OPPOSITE::ALLYL_ALCOHOL_0102_G15_A1"
+    scope: "REAL_PUBLIC_E2"
+    domain: "E_NONCLINICAL"
+    entity_target: "HP.FINDING / HP.FINAL"
+    conflict_class: "Class C"
+    rule_id: "E-C-SPFLG"
+    status: "PENDING"
+    evidence_a:
+      source: "Open TG-GATEs 官方原表第 1139 行 (allyl alcohol 0102/G15/1)"
+      value: "Liver | Cellular infiltration | TOPOGRAPHY=(空) | minimal | SP_FLG=true (自发)"
+      locator: "open_tggates_pathology.csv#row:1139"
+    evidence_b:
+      source: "Open TG-GATEs 官方原表第 1140 行 (allyl alcohol 0102/G15/1)"
+      value: "Liver | Cellular infiltration | TOPOGRAPHY=Periportal | minimal | SP_FLG=false (药物相关)"
+      locator: "open_tggates_pathology.csv#row:1140"
+    recommended_action: "同动物同器官同病变出现自发与药物相关相反标记（共 7 组 / 14 行），且第 1139 行缺亚部位；进入待裁决态阻断进训练，待毒理病理专家复核确认是否按亚部位拆分保留"
+    reviewer_id: "OR-PATH-LEAD-01"
+    decided_at: null
+    final_value: null

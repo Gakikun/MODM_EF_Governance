@@ -1,0 +1,404 @@
+# MODM E+F Dual-Domain Declarative Field Mapping Specification (IX.MAP)
+# Aligned with MODM Whitepaper v0.8 (A/E/F/G + minimal B/D/H stubs)
+# Decouples field-level mapping rules from Python ETL code so domain/QA reviewers
+# can audit and version-control every source column -> MODM target mapping directly.
+
+schema_version: "modm-v0.8-ix-map-v1.0"
+governance_rule: "PRESERVE_RAW_AND_SUPP_NO_SILENT_DROP"
+
+datasets:
+  E1_PHUSE_PDS_SEND:
+    domain_group: E_NONCLINICAL
+    source_standard: "CDISC SENDIG v3.0 (mi.xpt)"
+    whitepaper_ref: "Whitepaper 5.7 & 5.9"
+    mappings:
+      - id: IX-E1-01
+        src_col: "MI.STUDYID"
+        dst_field: "ST.STUDY / NC.STUDY.STUDY_KEY"
+        action: "STUDY_KEY"
+        direction: "BOTH"
+        note: "研究主表父键锚点，先写 A 域 ST.STUDY 再写 E 域 NC.STUDY"
+      - id: IX-E1-02
+        src_col: "MI.USUBJID"
+        dst_field: "PH.SUBJECT / NC.SUBJECT.LOCAL_KEY"
+        action: "DIRECT"
+        direction: "BOTH"
+        note: "去标识动物个体唯一锚点"
+      - id: IX-E1-03
+        src_col: "MI.MISEQ"
+        dst_field: "DG.LOC.ROW_LOCATOR"
+        action: "LOCATOR"
+        direction: "BOTH"
+        note: "域内序号绑定原文件行号定位，支撑零失真回读"
+      - id: IX-E1-04
+        src_col: "MI.MISPEC"
+        dst_field: "HP.SPECIMEN.SPECIMEN_TERM"
+        action: "DIRECT"
+        direction: "BOTH"
+        note: "组织标本原文（如 GLAND, ADRENAL）"
+      - id: IX-E1-05
+        src_col: "MI.MILAT"
+        dst_field: "HP.SPECIMEN.LATERALITY"
+        action: "DESIGN_CTX"
+        direction: "BOTH"
+        note: "解剖偏侧性（BILATERAL / LEFT / RIGHT）"
+      - id: IX-E1-06
+        src_col: "MI.MIORRES"
+        dst_field: "HP.FINDING.RAW_RESULT"
+        action: "PRESERVE_RAW"
+        direction: "BOTH"
+        note: "完整病理原文必留，严禁截断部位/范围/分级描述"
+      - id: IX-E1-07
+        src_col: "MI.MISTRESC"
+        dst_field: "HP.FINDING.STD_RESULT"
+        action: "TM.CROSS"
+        direction: "BOTH"
+        note: "标准病理术语双轨映射（绑定 NCI CT 词表）"
+      - id: IX-E1-08
+        src_col: "MI.MIRESCAT"
+        dst_field: "HP.FINDING.CATEGORY"
+        action: "TM.CROSS"
+        direction: "BOTH"
+        note: "病变分类（NON-NEOPLASTIC / NEOPLASTIC）"
+      - id: IX-E1-09
+        src_col: "MI.MISEV"
+        dst_field: "HP.FINDING.SEVERITY"
+        action: "CONDITIONAL_C"
+        direction: "BOTH"
+        note: "E-R04：缺原始分级禁从终裁倒填，绑定本研究分级词表禁跨研究混用"
+      - id: IX-E1-10
+        src_col: "MI.MIEVAL + MIDTC/MIDY"
+        dst_field: "HP.READ.EVALUATOR / STUDY_DAY"
+        action: "TIME_ANCHOR"
+        direction: "BOTH"
+        note: "E-R03：阅片角色与检查时间点独立入 HP.READ"
+
+  E2_Open_TGGATES:
+    domain_group: E_NONCLINICAL
+    source_standard: "Japan NBDC Open TG-GATEs Flat CSV (cp932)"
+    whitepaper_ref: "POC0 Benchmark & E-R05/E-C-SPFLG"
+    mappings:
+      - id: IX-E2-01
+        src_col: "EXP_ID + GROUP_ID + INDIVIDUAL_ID"
+        dst_field: "PH.SUBJECT / NC.SUBJECT"
+        action: "MERGE"
+        direction: "INBOUND"
+        note: "原表无单一动物 ID，合并三列生成全局去标识个体主键"
+      - id: IX-E2-02
+        src_col: "COMPOUND_NAME"
+        dst_field: "NC.ARTICLE / ID.REV"
+        action: "DIRECT"
+        direction: "INBOUND"
+        note: "受试物名称经 A 域 ID.REV 间接锚定，不直连 C 域"
+      - id: IX-E2-03
+        src_col: "DOSE_LEVEL"
+        dst_field: "NC.ARM + PH.SUBJECT.IS_CONTROL"
+        action: "HCD_FLAG"
+        direction: "INBOUND"
+        note: "剂量分组与空白对照属性 is_control 正交解耦，支持 HCD 资产剥离"
+      - id: IX-E2-04
+        src_col: "ORGAN"
+        dst_field: "HP.SPECIMEN.SPECIMEN_TERM"
+        action: "DIRECT"
+        direction: "INBOUND"
+        note: "受检器官名称（Liver / Kidney）"
+      - id: IX-E2-05
+        src_col: "FINDING_TYPE"
+        dst_field: "HP.FINDING.RAW_RESULT"
+        action: "PRESERVE_RAW"
+        direction: "INBOUND"
+        note: "E-D-BLANK：病变名称原文保留，36 行空白残缺记录触发 Class D 阻断"
+      - id: IX-E2-06
+        src_col: "TOPOGRAPHY_TYPE"
+        dst_field: "HP.FINDING.TOPOGRAPHY"
+        action: "CONDITIONAL_C"
+        direction: "INBOUND"
+        note: "E-A-TOPO：保留亚部位条件，区分同病变跨亚部位双严重度"
+      - id: IX-E2-07
+        src_col: "GRADE_TYPE"
+        dst_field: "HP.FINDING.SEVERITY"
+        action: "TM.CROSS"
+        direction: "INBOUND"
+        note: "原词（minimal/slight/moderate）映射至标准严重度词表并留原文"
+      - id: IX-E2-08
+        src_col: "SLIDE_NO (原表缺失)"
+        dst_field: "HP.SLIDE / B·IM.IMAGE"
+        action: "E-R05 GUARD"
+        direction: "INBOUND"
+        note: "E-R05：缺切片编号禁凭组织名盲连 WSI；474 行缺图阻断进影像训练"
+      - id: IX-E2-09
+        src_col: "SP_FLG"
+        dst_field: "HP.FINDING.SPONTANEOUS_FLAG"
+        action: "E-C-SPFLG GUARD"
+        direction: "INBOUND"
+        note: "E-C-SPFLG：自发/药源标志同条件相反（7 组 14 行）触发 Class C 阻断待仲裁"
+      - id: IX-E2-10
+        src_col: "SACRIFICE_PERIOD + BARCODE"
+        dst_field: "MD.EXT / SUPP (TGGATES_JP)"
+        action: "SUPP_EXT"
+        direction: "INBOUND"
+        note: "源表专属处死周期与芯片条码无损挂入 SUPP 扩展槽"
+
+  E3_NTP_CEBS:
+    domain_group: E_NONCLINICAL
+    source_standard: "US NIH / NIEHS NTP CEBS IAD CSV (41 cols)"
+    whitepaper_ref: "E-R08 & Class B Unit/Term"
+    mappings:
+      - id: IX-E3-01
+        src_col: "accession_number"
+        dst_field: "ST.STUDY / NC.STUDY.STUDY_KEY"
+        action: "STUDY_KEY"
+        direction: "INBOUND"
+        note: "NIH CEBS 研究登录号作为跨表研究主锚点"
+      - id: IX-E3-02
+        src_col: "subject_id"
+        dst_field: "PH.SUBJECT / NC.SUBJECT"
+        action: "DIRECT"
+        direction: "INBOUND"
+        note: "个体级动物主键（区分组级汇总，遵守 E-R01）"
+      - id: IX-E3-03
+        src_col: "standard_species + standard_strain"
+        dst_field: "B·GN.TAX / NC.SYSTEM"
+        action: "DIRECT"
+        direction: "INBOUND"
+        note: "实验动物种属与品系关联 B 域物种极简存根"
+      - id: IX-E3-04
+        src_col: "standard_test_compound_name"
+        dst_field: "NC.ARTICLE / ID.REV"
+        action: "DIRECT"
+        direction: "INBOUND"
+        note: "受试化合物标准名称（辅以 CASRN/DTXSID）"
+      - id: IX-E3-05
+        src_col: "dose_desc + standard_route"
+        dst_field: "NC.ARM.DOSE / ROUTE"
+        action: "DESIGN_CTX"
+        direction: "INBOUND"
+        note: "给药浓度与暴露途径（如 Dosed water / Inhalation）"
+      - id: IX-E3-06
+        src_col: "time_in_study + time_in_study_unit"
+        dst_field: "NO.TEST.STUDY_DAY"
+        action: "TIME_ANCHOR"
+        direction: "INBOUND"
+        note: "采样所在研究天次，用于纵向时间点对齐"
+      - id: IX-E3-07
+        src_col: "assay_name_ori -> standard_assay_name"
+        dst_field: "NO.TEST.TEST_CODE"
+        action: "TM.CROSS"
+        direction: "INBOUND"
+        note: "原表检验项名称双轨映射至受控标准指标名"
+      - id: IX-E3-08
+        src_col: "original_value + unit -> adjusted + std_unit"
+        dst_field: "NO.TEST.RAW / STD_VALUE"
+        action: "UNIT_CONVERT"
+        direction: "INBOUND"
+        note: "E-B-UNIT：原值/原单位与换算标准值/标准单位双轨保留"
+      - id: IX-E3-09
+        src_col: "standard_removal_reason"
+        dst_field: "NO.STATUS.STATUS_CODE"
+        action: "E-R08 STATUS"
+        direction: "INBOUND"
+        note: "E-R08：动物处死/自然死亡转归独立入 NO.STATUS，联动有效分母"
+      - id: IX-E3-10
+        src_col: "conversion_factor"
+        dst_field: "MD.EXT / SUPP (NTP_CEBS)"
+        action: "SUPP_EXT"
+        direction: "INBOUND"
+        note: "NIH 单位换算因子标识无损挂入 SUPP 扩展槽"
+
+  F1_PHUSE_CDISCPILOT01_SDTM:
+    domain_group: F_CLINICAL
+    source_standard: "CDISC SDTMIG v3.2 (lbch.xpt / ae.xpt / sv.xpt)"
+    whitepaper_ref: "Whitepaper 5.8 & 5.9"
+    mappings:
+      - id: IX-F1-01
+        src_col: "LB.STUDYID + LB.USUBJID"
+        dst_field: "CT.TRIAL / PH.SUBJECT"
+        action: "STUDY_KEY"
+        direction: "BOTH"
+        note: "临床试验主键与去标识受试者锚点"
+      - id: IX-F1-02
+        src_col: "LB.LBTESTCD + LB.LBTEST"
+        dst_field: "LB.TEST.TEST_CODE"
+        action: "TM.CROSS"
+        direction: "BOTH"
+        note: "临床检验项目标准代码与名称（关联 LOINC/CDISC CT）"
+      - id: IX-F1-03
+        src_col: "LB.VISIT + VISITNUM + EPOCH"
+        dst_field: "CL.VISIT / CT.EPOCH"
+        action: "F-R04 GUARD"
+        direction: "BOTH"
+        note: "F-R04：VISITNUM 禁作主键，计划外访视剥离独立分配 CL_VISIT_ID"
+      - id: IX-F1-04
+        src_col: "LB.LBDTC + LB.LBDY"
+        dst_field: "LB.LAB.COLL_DTC / STUDY_DAY"
+        action: "TIME_ANCHOR"
+        direction: "BOTH"
+        note: "F-R05：ISO 8601 采血时间戳，遇部分日期严禁静默补 -01"
+      - id: IX-F1-05
+        src_col: "LB.LBORRES"
+        dst_field: "LB.LAB.QUALIFIER + BOUND_VALUE"
+        action: "SPLIT"
+        direction: "BOTH"
+        note: "F-R01：将 <40 拆分为枚举 QUALIFIER=LT 与 BOUND_VALUE=40"
+      - id: IX-F1-06
+        src_col: "LB.LBORRES + LB.LBORRESU"
+        dst_field: "LB.LAB.RAW_RESULT / RAW_UNIT"
+        action: "PRESERVE_RAW"
+        direction: "BOTH"
+        note: "原始检验字符与原单位完整保真"
+      - id: IX-F1-07
+        src_col: "LB.LBSTRESC + LB.LBSTRESU"
+        dst_field: "LB.LAB.STD_CHAR / STD_UNIT"
+        action: "UNIT_CONVERT"
+        direction: "BOTH"
+        note: "标准单位换算字符结果（<2.2204 mmol/L），完整保留小于号"
+      - id: IX-F1-08
+        src_col: "LB.LBSTRESN"
+        dst_field: "LB.LAB.STD_NUM"
+        action: "F-R01 GUARD"
+        direction: "BOTH"
+        note: "F-R01/F-R09 核心红线：遇界限符必须严守 NULL，严禁强填实测数值"
+      - id: IX-F1-09
+        src_col: "LB.LBSTNRLO / LB.LBSTNRHI"
+        dst_field: "LB.RANGE.LOW / HIGH"
+        action: "F-R02 RANGE"
+        direction: "BOTH"
+        note: "F-R02：参考区间四元组校验（项目 + 单位 + 人群 + 场地）"
+      - id: IX-F1-10
+        src_col: "LB.LBNRIND"
+        dst_field: "LB.LAB.REF_IND (禁自动升 AE)"
+        action: "F-R06 GUARD"
+        direction: "BOTH"
+        note: "F-R06：检验高低标独立存 LB.LAB，严禁无临床依据自动升格为 AE"
+
+  F2_IST_Stroke_RCT:
+    domain_group: F_CLINICAL
+    source_standard: "Edinburgh DataShare IST Phase III RCT Flat CSV (112 cols, v1 vs v2)"
+    whitepaper_ref: "Whitepaper 5.6 & F-R07"
+    mappings:
+      - id: IX-F2-01
+        src_col: "HOSPNUM + row_id"
+        dst_field: "ST.SITE / PH.SUBJECT"
+        action: "MERGE"
+        direction: "INBOUND"
+        note: "原宽表无全局受试者号，合并医院中心号与行号生成去标识主键"
+      - id: IX-F2-02
+        src_col: "SEX + AGE"
+        dst_field: "PH.SUBJECT.DEMOGRAPHICS"
+        action: "DIRECT"
+        direction: "INBOUND"
+        note: "受试者脱敏人口学基线特征"
+      - id: IX-F2-03
+        src_col: "RDATE (v1 -> v2)"
+        dst_field: "CT.ENROLL (PREV_ID 双版链)"
+        action: "VERSION_CHAIN"
+        direction: "INBOUND"
+        note: "WP-5.6：官方 v1(1991-01) 与 v2(sty-91) 双版入仓留痕，严禁覆写原件"
+      - id: IX-F2-04
+        src_col: "RDELAY"
+        dst_field: "CL.HIST.ONSET_TO_RAND_HR"
+        action: "TIME_ANCHOR"
+        direction: "INBOUND"
+        note: "卒中发病至随机入组延迟时间（小时）"
+      - id: IX-F2-05
+        src_col: "RCONSC"
+        dst_field: "CL.EXAM.CONSCIOUSNESS"
+        action: "TM.CROSS"
+        direction: "INBOUND"
+        note: "基线意识状态编码（F=完全清醒 / D=嗜睡 / U=昏迷）"
+      - id: IX-F2-06
+        src_col: "RXASP / RXHEP"
+        dst_field: "CT.ARM / CX.EXP"
+        action: "DESIGN_CTX"
+        direction: "INBOUND"
+        note: "2×2 析因试验随机分组（阿司匹林 × 肝素）与干预暴露"
+      - id: IX-F2-07
+        src_col: "RDEF1 / RDEF5"
+        dst_field: "CL.EXAM.DEFICIT"
+        action: "MISSING_4WAY"
+        direction: "INBOUND"
+        note: "F-R07：神经缺损体征保留缺失原因（C=无法评估），严禁默认记 0"
+      - id: IX-F2-08
+        src_col: "DDEAD"
+        dst_field: "CL.DEATH.DAY14_STATUS"
+        action: "DIRECT"
+        direction: "INBOUND"
+        note: "14 天出院/院内死亡转归"
+      - id: IX-F2-09
+        src_col: "FDEAD + OCCODE"
+        dst_field: "EF.OUTCOME / CL.DISP"
+        action: "MISSING_4WAY"
+        direction: "INBOUND"
+        note: "6 个月生存与功能独立性结局（U=未知/失访独立标记，不混入阴性）"
+      - id: IX-F2-10
+        src_col: "RSLEEP / RATRIAL"
+        dst_field: "MD.EXT / SUPP (IST_EDINBURGH)"
+        action: "SUPP_EXT"
+        direction: "INBOUND"
+        note: "卒中专有变量（睡梦起病、房颤史）无损挂入 SUPP 扩展槽"
+
+  F3_MIMIC_IV_Demo:
+    domain_group: F_CLINICAL
+    source_standard: "MIT PhysioNet MIMIC-IV Demo v2.2 (hosp/labevents.csv.gz)"
+    whitepaper_ref: "F-R01 / F-R02 / F-R06 & RWE"
+    mappings:
+      - id: IX-F3-01
+        src_col: "subject_id + labevent_id"
+        dst_field: "PH.SUBJECT + DG.LOC"
+        action: "STUDY_KEY"
+        direction: "INBOUND"
+        note: "住院去标识患者号与检验事件物理主键"
+      - id: IX-F3-02
+        src_col: "specimen_id"
+        dst_field: "SP.SAMPLE.SPECIMEN_ID"
+        action: "DIRECT"
+        direction: "INBOUND"
+        note: "A 域生物样本管唯一标识，锚定同一次采血/留尿样本"
+      - id: IX-F3-03
+        src_col: "itemid -> d_labitems.label"
+        dst_field: "LB.TEST.TEST_CODE"
+        action: "TM.CROSS"
+        direction: "INBOUND"
+        note: "通过医院字典表 d_labitems 解码检验项名称"
+      - id: IX-F3-04
+        src_col: "charttime / storetime"
+        dst_field: "LB.LAB.COLL_DTC / RPT_DTC"
+        action: "TIME_ANCHOR"
+        direction: "INBOUND"
+        note: "脱敏偏移后的采集时间与报告入库时间"
+      - id: IX-F3-05
+        src_col: "value"
+        dst_field: "LB.LAB.QUALIFIER + BOUND_VALUE"
+        action: "SPLIT"
+        direction: "INBOUND"
+        note: "F-R01：真实 ICU 界限符（>300 / >50）拆分为限定符与阈值"
+      - id: IX-F3-06
+        src_col: "value + valueuom"
+        dst_field: "LB.LAB.RAW_RESULT / RAW_UNIT"
+        action: "PRESERVE_RAW"
+        direction: "INBOUND"
+        note: "原始检验文本与原始单位完整保真"
+      - id: IX-F3-07
+        src_col: "valuenum"
+        dst_field: "LB.LAB.STD_NUM"
+        action: "F-R01 GUARD"
+        direction: "INBOUND"
+        note: "F-R01：遇界限符保持 NULL，严禁强行转为浮点数 300"
+      - id: IX-F3-08
+        src_col: "ref_range_lower / ref_range_upper"
+        dst_field: "LB.RANGE (四元组校验)"
+        action: "F-R02 RANGE"
+        direction: "INBOUND"
+        note: "F-R02：校验参考区间完整性（18,728 行缺单位或区间触发 Class D 告警）"
+      - id: IX-F3-09
+        src_col: "flag"
+        dst_field: "AE.EVENT (物理隔离阻断)"
+        action: "F-R06 GUARD"
+        direction: "INBOUND"
+        note: "F-R06：40,275 条 abnormal 检验异常标严禁自动升格计为 AE"
+      - id: IX-F3-10
+        src_col: "priority + order_provider_id"
+        dst_field: "MD.EXT / SUPP (MIMIC4_HOSP)"
+        action: "SUPP_EXT"
+        direction: "INBOUND"
+        note: "医院运维级字段（检验优先级、开单医生脱敏 ID）无损入 SUPP"
